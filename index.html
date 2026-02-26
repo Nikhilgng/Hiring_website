@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireNex — Premium Hiring Platform for Companies & Vendors</title>
+    <meta name="description" content="Connect with top talent and vendors. Premium 3D hiring platform for small companies, IT firms, logistics vendors, and HR agencies.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-logo">
+                <span class="logo-h">H</span>
+                <span class="logo-text">ireNex</span>
+            </div>
+            <div class="preloader-bar">
+                <div class="preloader-progress"></div>
+            </div>
+            <p class="preloader-tagline">Loading Premium Experience...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <rect x="2" y="2" width="36" height="36" rx="8" stroke="url(#logoGrad)" stroke-width="2.5"/>
+                        <path d="M12 14h6v12h-6zM22 14h6v12h-6z" fill="url(#logoGrad)"/>
+                        <path d="M14 20h12" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                                <stop stop-color="#6C63FF"/>
+                                <stop offset="1" stop-color="#00D9FF"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </span>
+                <span class="logo-name">Hire<span class="logo-accent">Nex</span></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#employers" class="nav-link">Employers</a>
+                <a href="#candidates" class="nav-link">Candidates</a>
+                <a href="#jobs" class="nav-link">Jobs</a>
+                <a href="#vendors" class="nav-link">Vendors</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon theme-icon-dark"></i>
+                    <i class="fas fa-sun theme-icon-light"></i>
+                </button>
+                <a href="#candidates" class="btn btn-nav-outline">Upload Resume</a>
+                <a href="#employers" class="btn btn-nav-primary">Post a Job</a>
+                <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Background -->
+    <section class="hero" id="hero">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge" data-aos="fade-down">
+                <span class="badge-dot"></span>
+                <span>Trusted by 2,500+ Companies Worldwide</span>
+            </div>
+            <h1 class="hero-title" data-aos="fade-up">
+                <span class="title-line">Hire Smarter.</span>
+                <span class="title-line title-gradient">Grow Faster.</span>
+                <span class="title-line">Scale Beyond.</span>
+            </h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                The premium hiring platform connecting small companies, IT firms, logistics vendors, 
+                and HR agencies with world-class talent — powered by AI matching.
+            </p>
+            <div class="hero-cta" data-aos="fade-up" data-aos-delay="400">
+                <a href="#employers" class="btn btn-primary btn-lg btn-glow">
+                    <span>Start Hiring</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#candidates" class="btn btn-outline btn-lg">
+                    <span>Find Jobs</span>
+                    <i class="fas fa-briefcase"></i>
+                </a>
+            </div>
+            <div class="hero-clients" data-aos="fade-up" data-aos-delay="600">
+                <span class="clients-label">Trusted by leading companies</span>
+                <div class="clients-logos">
+                    <div class="client-logo">TechFlow</div>
+                    <div class="client-logo">LogiPrime</div>
+                    <div class="client-logo">HRVista</div>
+                    <div class="client-logo">CloudNex</div>
+                    <div class="client-logo">DataSync</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="stat-icon"><i class="fas fa-building"></i></div>
+                    <div class="stat-number" data-target="2500">0</div>
+                    <div class="stat-suffix">+</div>
+                    <div class="stat-label">Companies Registered</div>
+                    <div class="stat-bar"><div class="stat-bar-fill" style="--fill-width: 85%"></div></div>
+                </div>
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number" data-target="18000">0</div>
+                    <div class="stat-suffix">+</div>
+                    <div class="stat-label">Active Candidates</div>
+                    <div class="stat-bar"><div class="stat-bar-fill" style="--fill-width: 92%"></div></div>
+                </div>
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="stat-number" data-target="5400">0</div>
+                    <div class="stat-suffix">+</div>
+                    <div class="stat-label">Jobs Posted</div>
+                    <div class="stat-bar"><div class="stat-bar-fill" style="--fill-width: 78%"></div></div>
+                </div>
+                <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="stat-number" data-target="9200">0</div>
+                    <div class="stat-suffix">+</div>
+                    <div class="stat-label">Successful Placements</div>
+                    <div class="stat-bar"><div class="stat-bar-fill" style="--fill-width: 88%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employers Section -->
+    <section class="section employers-section" id="employers">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">For Employers</span>
+                <h2 class="section-title">Everything You Need to <span class="text-gradient">Hire Top Talent</span></h2>
+                <p class="section-subtitle">Powerful tools designed for small companies, IT firms, and HR agencies to streamline their hiring process.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card tilt-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Matching</h3>
+                    <p>Our smart algorithm matches your job requirements with the perfect candidates in seconds, not days.</p>
+                    <div class="feature-tag">Powered by GPT</div>
+                </div>
+                <div class="feature-card tilt-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Real-Time Dashboard</h3>
+                    <p>Track applications, interviews, and hiring metrics with our beautiful real-time analytics dashboard.</p>
+                    <div class="feature-tag">Live Analytics</div>
+                </div>
+                <div class="feature-card tilt-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Interviews</h3>
+                    <p>Built-in HD video interviewing with AI-powered sentiment analysis and transcription features.</p>
+                    <div class="feature-tag">HD Quality</div>
+                </div>
+                <div class="feature-card tilt-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3>Background Checks</h3>
+                    <p>Instant automated background verification and credential checking to ensure quality hires.</p>
+                    <div class="feature-tag">Verified</div>
+                </div>
+                <div class="feature-card tilt-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Smart Scheduling</h3>
+                    <p>AI-optimized interview scheduling that syncs with everyone's calendar automatically.</p>
+                    <div class="feature-tag">Auto-Sync</div>
+                </div>
+                <div class="feature-card tilt-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Digital Onboarding</h3>
+                    <p>Seamless digital onboarding workflow with e-signatures, document management, and compliance tracking.</p>
+                    <div class="feature-tag">Paperless</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Preview -->
+            <div class="dashboard-preview" data-aos="fade-up" data-aos-delay="200">
+                <div class="dashboard-header">
+                    <div class="dashboard-dots">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <span class="dashboard-title">HireNex Dashboard — Analytics</span>
+                </div>
+                <div class="dashboard-body">
+                    <div class="dash-sidebar">
+                        <div class="dash-nav-item active"><i class="fas fa-home"></i> Overview</div>
+                        <div class="dash-nav-item"><i class="fas fa-briefcase"></i> Jobs</div>
+                        <div class="dash-nav-item"><i class="fas fa-users"></i> Candidates</div>
+                        <div class="dash-nav-item"><i class="fas fa-calendar"></i> Interviews</div>
+                        <div class="dash-nav-item"><i class="fas fa-chart-bar"></i> Analytics</div>
+                        <div class="dash-nav-item"><i class="fas fa-cog"></i> Settings</div>
+                    </div>
+                    <div class="dash-main">
+                        <div class="dash-stats-row">
+                            <div class="dash-stat">
+                                <span class="dash-stat-num">147</span>
+                                <span class="dash-stat-label">Active Jobs</span>
+                                <div class="dash-stat-trend up"><i class="fas fa-arrow-up"></i> 12%</div>
+                            </div>
+                            <div class="dash-stat">
+                                <span class="dash-stat-num">2,847</span>
+                                <span class="dash-stat-label">Applications</span>
+                                <div class="dash-stat-trend up"><i class="fas fa-arrow-up"></i> 23%</div>
+                            </div>
+                            <div class="dash-stat">
+                                <span class="dash-stat-num">89</span>
+                                <span class="dash-stat-label">Interviews</span>
+                                <div class="dash-stat-trend up"><i class="fas fa-arrow-up"></i> 8%</div>
+                            </div>
+                            <div class="dash-stat">
+                                <span class="dash-stat-num">34</span>
+                                <span class="dash-stat-label">Hired</span>
+                                <div class="dash-stat-trend up"><i class="fas fa-arrow-up"></i> 15%</div>
+                            </div>
+                        </div>
+                        <div class="dash-chart">
+                            <div class="dash-chart-title">Hiring Pipeline</div>
+                            <div class="dash-chart-bars">
+                                <div class="dash-bar" style="--bar-height: 65%"><span>Mon</span></div>
+                                <div class="dash-bar" style="--bar-height: 85%"><span>Tue</span></div>
+                                <div class="dash-bar" style="--bar-height: 45%"><span>Wed</span></div>
+                                <div class="dash-bar" style="--bar-height: 92%"><span>Thu</span></div>
+                                <div class="dash-bar" style="--bar-height: 70%"><span>Fri</span></div>
+                                <div class="dash-bar" style="--bar-height: 55%"><span>Sat</span></div>
+                                <div class="dash-bar" style="--bar-height: 78%"><span>Sun</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Candidates Section -->
+    <section class="section candidates-section" id="candidates">
+        <div class="container">
+            <div class="candidates-layout">
+                <div class="candidates-info" data-aos="fade-right">
+                    <span class="section-badge">For Candidates</span>
+                    <h2 class="section-title">Your Dream Job is <span class="text-gradient">One Upload Away</span></h2>
+                    <p class="section-subtitle">Upload your resume and let our AI match you with the perfect opportunity. No more endless scrolling.</p>
+                    <div class="candidate-features">
+                        <div class="cand-feature">
+                            <div class="cand-feature-icon"><i class="fas fa-bolt"></i></div>
+                            <div>
+                                <h4>Instant AI Matching</h4>
+                                <p>Get matched with relevant jobs within minutes of uploading your resume.</p>
+                            </div>
+                        </div>
+                        <div class="cand-feature">
+                            <div class="cand-feature-icon"><i class="fas fa-bell"></i></div>
+                            <div>
+                                <h4>Smart Notifications</h4>
+                                <p>Real-time alerts when companies view your profile or new matching jobs appear.</p>
+                            </div>
+                        </div>
+                        <div class="cand-feature">
+                            <div class="cand-feature-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div>
+                                <h4>Profile Analytics</h4>
+                                <p>See who viewed your profile, track application status, and get improvement tips.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="candidates-upload" data-aos="fade-left">
+                    <div class="upload-card tilt-card">
+                        <div class="upload-card-glow"></div>
+                        <h3>Upload Your Resume</h3>
+                        <p>Drag & drop or click to upload</p>
+                        <div class="upload-zone" id="uploadZone">
+                            <div class="upload-zone-content" id="uploadZoneContent">
+                                <div class="upload-icon-wrapper">
+                                    <i class="fas fa-cloud-arrow-up"></i>
+                                    <div class="upload-pulse"></div>
+                                </div>
+                                <span class="upload-text">Drop your resume here</span>
+                                <span class="upload-hint">PDF, DOC, DOCX — Max 10MB</span>
+                            </div>
+                            <div class="upload-success" id="uploadSuccess" style="display: none;">
+                                <div class="upload-success-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <span class="upload-success-text">Resume Uploaded!</span>
+                                <span class="upload-success-file" id="uploadFileName"></span>
+                            </div>
+                            <input type="file" id="resumeInput" accept=".pdf,.doc,.docx" hidden>
+                        </div>
+                        <div class="upload-progress" id="uploadProgress" style="display: none;">
+                            <div class="upload-progress-bar">
+                                <div class="upload-progress-fill" id="uploadProgressFill"></div>
+                            </div>
+                            <span class="upload-progress-text" id="uploadProgressText">Uploading... 0%</span>
+                        </div>
+                        <div class="upload-form">
+                            <div class="form-group">
+                                <input type="text" class="form-input" placeholder="Full Name" required>
+                                <i class="fas fa-user form-icon"></i>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-input" placeholder="Email Address" required>
+                                <i class="fas fa-envelope form-icon"></i>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-input form-select">
+                                    <option value="">Preferred Role</option>
+                                    <option>Frontend Developer</option>
+                                    <option>Backend Developer</option>
+                                    <option>Full Stack Developer</option>
+                                    <option>UI/UX Designer</option>
+                                    <option>Data Analyst</option>
+                                    <option>Project Manager</option>
+                                    <option>DevOps Engineer</option>
+                                    <option>Logistics Coordinator</option>
+                                    <option>HR Specialist</option>
+                                    <option>Other</option>
+                                </select>
+                                <i class="fas fa-briefcase form-icon"></i>
+                            </div>
+                            <button class="btn btn-primary btn-full btn-glow" type="submit">
+                                <span>Submit Application</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Globe Section -->
+    <section class="section globe-section" id="globe">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Global Reach</span>
+                <h2 class="section-title">Hiring <span class="text-gradient">Across The Globe</span></h2>
+                <p class="section-subtitle">Connect with talent and opportunities worldwide. Our platform spans across 50+ countries.</p>
+            </div>
+            <div class="globe-wrapper" data-aos="zoom-in">
+                <canvas id="globeCanvas"></canvas>
+                <div class="globe-stats">
+                    <div class="globe-stat">
+                        <span class="globe-stat-num">50+</span>
+                        <span class="globe-stat-label">Countries</span>
+                    </div>
+                    <div class="globe-stat">
+                        <span class="globe-stat-num">200+</span>
+                        <span class="globe-stat-label">Cities</span>
+                    </div>
+                    <div class="globe-stat">
+                        <span class="globe-stat-num">24/7</span>
+                        <span class="globe-stat-label">Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Listings Section -->
+    <section class="section jobs-section" id="jobs">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Opportunities</span>
+                <h2 class="section-title">Featured <span class="text-gradient">Job Listings</span></h2>
+                <p class="section-subtitle">Explore top opportunities from verified companies looking for exceptional talent.</p>
+            </div>
+            <div class="jobs-filters" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">All Jobs</button>
+                <button class="filter-btn" data-filter="tech">Technology</button>
+                <button class="filter-btn" data-filter="logistics">Logistics</button>
+                <button class="filter-btn" data-filter="hr">HR & Admin</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+            </div>
+            <div class="jobs-grid" id="jobsGrid">
+                <!-- Job cards injected by JS -->
+            </div>
+            <div class="jobs-cta" data-aos="fade-up">
+                <a href="#" class="btn btn-outline btn-lg">
+                    <span>View All Openings</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Modal -->
+    <div class="modal-overlay" id="jobModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-company-logo" id="modalLogo"></div>
+                <div>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <p class="modal-company" id="modalCompany"></p>
+                </div>
+            </div>
+            <div class="modal-tags" id="modalTags"></div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-lg btn-glow btn-full">
+                    <span>Apply Now</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vendors Section -->
+    <section class="section vendors-section" id="vendors">
+        <div class="container">
+            <div class="vendors-layout">
+                <div class="vendors-info" data-aos="fade-right">
+                    <span class="section-badge">For Vendors</span>
+                    <h2 class="section-title">Partner With Us as a <span class="text-gradient">Verified Vendor</span></h2>
+                    <p class="section-subtitle">Join our vendor network to access premium clients, manage contracts, and scale your staffing business.</p>
+                    <div class="vendor-benefits">
+                        <div class="vendor-benefit">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Access to 2,500+ active company accounts</span>
+                        </div>
+                        <div class="vendor-benefit">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Dedicated vendor dashboard & analytics</span>
+                        </div>
+                        <div class="vendor-benefit">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Priority listing in vendor marketplace</span>
+                        </div>
+                        <div class="vendor-benefit">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Automated invoicing & payment system</span>
+                        </div>
+                        <div class="vendor-benefit">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24/7 dedicated support team</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vendors-form-wrapper" data-aos="fade-left">
+                    <div class="vendor-form-card tilt-card">
+                        <div class="feature-card-glow"></div>
+                        <h3>Vendor Registration</h3>
+                        <p>Fill in your details to get started</p>
+                        <form class="vendor-form" id="vendorForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" class="form-input" placeholder="Company Name" required>
+                                    <i class="fas fa-building form-icon"></i>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-input" placeholder="Contact Person" required>
+                                    <i class="fas fa-user form-icon"></i>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="email" class="form-input" placeholder="Business Email" required>
+                                    <i class="fas fa-envelope form-icon"></i>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" class="form-input" placeholder="Phone Number" required>
+                                    <i class="fas fa-phone form-icon"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-input form-select" required>
+                                    <option value="">Vendor Type</option>
+                                    <option>IT Staffing</option>
+                                    <option>Logistics & Supply Chain</option>
+                                    <option>HR Consulting</option>
+                                    <option>Recruitment Agency</option>
+                                    <option>Manpower Services</option>
+                                    <option>Training & Development</option>
+                                    <option>Other</option>
+                                </select>
+                                <i class="fas fa-tags form-icon"></i>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-input form-select" required>
+                                    <option value="">Company Size</option>
+                                    <option>1-10 Employees</option>
+                                    <option>11-50 Employees</option>
+                                    <option>51-200 Employees</option>
+                                    <option>201-500 Employees</option>
+                                    <option>500+ Employees</option>
+                                </select>
+                                <i class="fas fa-users form-icon"></i>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-input form-textarea" placeholder="Tell us about your services..." rows="3"></textarea>
+                                <i class="fas fa-comment form-icon"></i>
+                            </div>
+                            <button class="btn btn-primary btn-full btn-glow" type="submit">
+                                <span>Register as Vendor</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Pricing</span>
+                <h2 class="section-title">Choose Your <span class="text-gradient">Perfect Plan</span></h2>
+                <p class="section-subtitle">Flexible pricing designed for businesses of every size.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card tilt-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-card-glow"></div>
+                    <div class="pricing-header">
+                        <h3>Basic</h3>
+                        <div class="pricing-price">
+                            <span class="currency">$</span>
+                            <span class="amount">49</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <p>Perfect for small companies just starting their hiring journey.</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Up to 5 job postings</li>
+                        <li><i class="fas fa-check"></i> Basic candidate matching</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                        <li><i class="fas fa-check"></i> Standard analytics</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Video interviews</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Custom branding</li>
+                    </ul>
+                    <button class="btn btn-outline btn-full">Get Started</button>
+                </div>
+                <div class="pricing-card pricing-featured tilt-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card-glow"></div>
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3>Premium 3D</h3>
+                        <div class="pricing-price">
+                            <span class="currency">$</span>
+                            <span class="amount">149</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <p>For growing businesses needing advanced hiring capabilities.</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited job postings</li>
+                        <li><i class="fas fa-check"></i> AI-powered matching</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Advanced analytics</li>
+                        <li><i class="fas fa-check"></i> Video interviews</li>
+                        <li><i class="fas fa-check"></i> Custom branding</li>
+                    </ul>
+                    <button class="btn btn-primary btn-full btn-glow">Get Started</button>
+                </div>
+                <div class="pricing-card tilt-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card-glow"></div>
+                    <div class="pricing-header">
+                        <h3>Enterprise</h3>
+                        <div class="pricing-price">
+                            <span class="currency">$</span>
+                            <span class="amount">399</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <p>Full-scale hiring solution with custom branding and API access.</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Everything in Premium</li>
+                        <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                        <li><i class="fas fa-check"></i> API access</li>
+                        <li><i class="fas fa-check"></i> Custom integrations</li>
+                        <li><i class="fas fa-check"></i> White-label solution</li>
+                        <li><i class="fas fa-check"></i> SLA guarantee</li>
+                    </ul>
+                    <button class="btn btn-outline btn-full">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info" data-aos="fade-right">
+                    <span class="section-badge">Contact Us</span>
+                    <h2 class="section-title">Let's Build Your <span class="text-gradient">Dream Team</span></h2>
+                    <p class="section-subtitle">Have questions? Our team is here to help you find the perfect hiring solution.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>hello@hirenex.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon"><i class="fas fa-location-dot"></i></div>
+                            <div>
+                                <h4>Location</h4>
+                                <p>123 Innovation Drive, Tech City, CA 94102</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-socials">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper" data-aos="fade-left">
+                    <div class="contact-form-card tilt-card">
+                        <div class="feature-card-glow"></div>
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" class="form-input" placeholder="Your Name" required>
+                                    <i class="fas fa-user form-icon"></i>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-input" placeholder="Your Email" required>
+                                    <i class="fas fa-envelope form-icon"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-input form-select" required>
+                                    <option value="">I am a...</option>
+                                    <option>Small Company</option>
+                                    <option>IT Firm</option>
+                                    <option>Logistics Vendor</option>
+                                    <option>HR Agency</option>
+                                    <option>Job Seeker</option>
+                                    <option>Other</option>
+                                </select>
+                                <i class="fas fa-user-tag form-icon"></i>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-input" placeholder="Subject" required>
+                                <i class="fas fa-heading form-icon"></i>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-input form-textarea" placeholder="Your Message..." rows="5" required></textarea>
+                                <i class="fas fa-message form-icon"></i>
+                            </div>
+                            <button class="btn btn-primary btn-full btn-glow" type="submit">
+                                <span>Send Message</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <span class="logo-icon">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <rect x="2" y="2" width="36" height="36" rx="8" stroke="url(#logoGrad2)" stroke-width="2.5"/>
+                                <path d="M12 14h6v12h-6zM22 14h6v12h-6z" fill="url(#logoGrad2)"/>
+                                <path d="M14 20h12" stroke="url(#logoGrad2)" stroke-width="2.5" stroke-linecap="round"/>
+                                <defs>
+                                    <linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40">
+                                        <stop stop-color="#6C63FF"/>
+                                        <stop offset="1" stop-color="#00D9FF"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </span>
+                        <span class="logo-name">Hire<span class="logo-accent">Nex</span></span>
+                    </a>
+                    <p class="footer-desc">The premium hiring platform connecting companies with top talent and trusted vendors worldwide.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <a href="#employers">For Employers</a>
+                    <a href="#candidates">For Candidates</a>
+                    <a href="#vendors">For Vendors</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#">API Docs</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="#">Blog</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Webinars</a>
+                    <a href="#">Case Studies</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Press Kit</a>
+                    <a href="#">Partners</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HireNex. All rights reserved. Built with <i class="fas fa-heart" style="color: #ff4757;"></i> for the hiring community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="toast-content">
+            <p class="toast-title" id="toastTitle">Success!</p>
+            <p class="toast-message" id="toastMessage">Your action was completed successfully.</p>
+        </div>
+        <button class="toast-close" id="toastClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/three-scene.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
